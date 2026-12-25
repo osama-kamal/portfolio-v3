@@ -248,9 +248,10 @@ html.arrive .door.is-closing{animation:doorClose .9s var(--ease-out) both}
   .clock__label,.clock .dot{display:none}
   #clockDate{display:none}
   .clock{padding:7px 11px;font-size:11.5px;gap:5px}
-  .hero__grid{padding-bottom:calc(min(42vh,340px) + 16px)}
-  .hero__figure{position:absolute;right:-16px;bottom:0;height:min(42vh,340px);width:auto;pointer-events:none}
-  .hero__cutout{height:100%;width:auto;max-width:none}
+  .hero{min-height:0;padding-bottom:0}
+  .hero__grid{padding-bottom:clamp(14px,3.5vw,24px)}
+  .hero__figure{position:static;right:auto;bottom:auto;height:auto;width:100%;margin:0 auto;justify-content:center;pointer-events:none}
+  .hero__cutout{display:block;height:auto;width:min(88vw,380px);max-width:none}
   .hero__copy{max-width:100%}
   .hero__title{font-size:clamp(2.1rem,8.4vw,2.6rem)}
   .notebook__role{font-size:clamp(1.35rem,6.2vw,1.7rem)}
