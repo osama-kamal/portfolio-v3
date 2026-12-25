@@ -1,0 +1,83 @@
+/* Arabic / RTL layer. Loaded only by the Arabic pages, after site.css. */
+
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(IBMPlexSansArabic-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(IBMPlexSansArabic-500.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(IBMPlexSansArabic-600.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(IBMPlexSansArabic-700.woff2) format('woff2')}
+
+html[dir="rtl"] body,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select,
+html[dir="rtl"] button{font-family:'IBM Plex Sans Arabic','Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif}
+
+/* Arabic does not take negative tracking, and has no uppercase */
+html[dir="rtl"] .hero__title,
+html[dir="rtl"] .pagehead__title,
+html[dir="rtl"] .section__title,
+html[dir="rtl"] .work-card__title,
+html[dir="rtl"] .block h2{letter-spacing:0}
+/* Arabic headings run wider than Latin: balance the wrap instead of leaving one word alone */
+html[dir="rtl"] .pagehead__title,html[dir="rtl"] .section__title{text-wrap:balance}
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .hero__bar,
+html[dir="rtl"] .footer__mark,
+html[dir="rtl"] .chip,
+html[dir="rtl"] .pagehead__meta,
+html[dir="rtl"] .fact dt,
+html[dir="rtl"] .contact-row > span:first-child,
+html[dir="rtl"] .skillcard__k,
+html[dir="rtl"] .tl__year,
+html[dir="rtl"] .doorway__plate,
+html[dir="rtl"] .doorway__enter,
+html[dir="rtl"] .notebook__count,
+html[dir="rtl"] .room__cta{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;letter-spacing:0;text-transform:none}
+
+/* header */
+html[dir="rtl"] .nav__right{margin-left:0;margin-right:auto}
+html[dir="rtl"] .nav__links a[aria-current="page"]{border-bottom-color:var(--ink)}
+html[dir="rtl"] .clock{direction:rtl}
+
+/* hero: portrait moves to the left, copy reads from the right */
+html[dir="rtl"] .hero__figure{right:auto;left:clamp(-34px,-2.4vw,0px);justify-content:flex-start}
+html[dir="rtl"] .hero__cutout{filter:drop-shadow(14px 22px 26px rgba(21,20,19,.20))}
+html[dir="rtl"] .hero__copy{max-width:min(620px,52vw)}
+html[dir="rtl"] .skillpill,
+html[dir="rtl"] .skillcard{right:auto;left:31%}
+html[dir="rtl"] .skillcard__v{text-align:left}
+html[dir="rtl"] .notebook__count{right:auto;left:22px}
+html[dir="rtl"] .cord{right:auto;left:clamp(10px,1.6vw,18px)}
+html[dir="rtl"] .btn__arrow{transform:scaleX(-1)}
+html[dir="rtl"] .btn:hover .btn__arrow{transform:scaleX(-1) translateX(3px)}
+
+/* doors */
+html[dir="rtl"] .room{align-items:flex-start;text-align:left}
+html[dir="rtl"] .room__cta span{transform:scaleX(-1)}
+html[dir="rtl"] .door{transform-origin:right center}
+html[dir="rtl"] .door__hinge{left:auto;right:-4px}
+html[dir="rtl"] .door__handle{right:auto;left:7%}
+html[dir="rtl"] .door__lever{right:auto;left:62%}
+html[dir="rtl"] .doorway__enter span,
+html[dir="rtl"] .link span{transform:scaleX(-1)}
+html[dir="rtl"] .doorway:hover .doorway__enter span{transform:scaleX(-1) translateX(4px)}
+
+/* cards, notes, facts, contact, footer */
+html[dir="rtl"] .note{border-left:0;border-right:2px solid var(--line);padding-left:0;padding-right:12px}
+html[dir="rtl"] .fact dd{text-align:left}
+html[dir="rtl"] .contact-row a{direction:ltr;text-align:left;unicode-bidi:plaintext}
+html[dir="rtl"] .contact-row > span:last-child{text-align:left}
+html[dir="rtl"] .footer__links{margin-left:0;margin-right:clamp(24px,6vw,80px)}
+html[dir="rtl"] .back{margin:clamp(6px,1.2vw,16px) var(--pad) 0 0}
+html[dir="rtl"] .back:hover{transform:translateX(3px)}
+html[dir="rtl"] .back span[aria-hidden]{transform:scaleX(-1)}
+html[dir="rtl"] .scrollcue span{transform:scaleX(-1)}
+html[dir="rtl"] .timeline .tl{border-top:1px solid var(--line-soft)}
+
+/* phone */
+@media (max-width:720px){
+  html[dir="rtl"] .hero__figure{left:0;right:0;justify-content:center}
+  html[dir="rtl"] .hero__copy{max-width:100%}
+  html[dir="rtl"] .skillpill{left:auto;right:auto}
+  html[dir="rtl"] .skillcard{left:10px;right:10px}
+  html[dir="rtl"] .footer__links{margin-right:0}
+}

@@ -15,6 +15,9 @@
 <script>
   document.documentElement.classList.add('js');
   try {
+    if (localStorage.getItem('ok:lang') === 'ar') { location.replace('ar/own-projects.html'); }
+  } catch (e) {}
+  try {
     var arrived = sessionStorage.getItem('ok:arrive');
     if (arrived) {
       document.documentElement.classList.add('arrive');
@@ -32,6 +35,7 @@
       <a href="index.html">Home</a><a href="client-work.html">Client work</a><a href="own-projects.html" aria-current="page">My own projects</a><a href="story.html">My story</a><a href="contact.html">Contact</a>
     </nav>
     <div class="nav__right">
+      <a class="langswitch" href="ar/own-projects.html" data-set="ar" hreflang="ar" lang="ar" aria-label="العربية" title="العربية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"></path></svg><span class="langswitch__text">العربية</span></a>
       <span class="clock"><span class="clock__label">Local time</span> <b id="clock">--:--</b> <span class="dot">&middot;</span> <span id="clockDate"></span></span>
       <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
     </div>

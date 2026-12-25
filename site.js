@@ -63,15 +63,16 @@
   /* ---------- local time ---------- */
   var clockEl = document.getElementById("clock");
   if (clockEl) {
-    var fmt = new Intl.DateTimeFormat("en-GB", {
+    var arabic = root.getAttribute("lang") === "ar";
+    var fmt = new Intl.DateTimeFormat(arabic ? "ar-EG-u-nu-latn" : "en-GB", {
       timeZone: "Africa/Cairo", hour: "numeric", minute: "2-digit", hour12: true
     });
-    var dateFmt = new Intl.DateTimeFormat("en-GB", {
+    var dateFmt = new Intl.DateTimeFormat(arabic ? "ar-EG-u-nu-latn" : "en-GB", {
       timeZone: "Africa/Cairo", day: "numeric", month: "long", year: "numeric"
     });
     var tick = function () {
       var now = new Date();
-      clockEl.textContent = fmt.format(now).replace(/\s/g, "").toLowerCase();
+      clockEl.textContent = fmt.format(now).replace(/\s/g, arabic ? " " : "").toLowerCase();
       var d = document.getElementById("clockDate");
       if (d) d.textContent = dateFmt.format(now);
     };
@@ -82,7 +83,9 @@
   /* ---------- notebook role flip ---------- */
   var book = document.querySelector(".notebook");
   if (book) {
+    var rolesAttr = book.getAttribute("data-roles");
     var roles = ["Full-stack developer", "Back-end developer", "React developer", "Arabic-first UI builder"];
+    if (rolesAttr) { try { roles = JSON.parse(rolesAttr); } catch (e) {} }
     var roleEl = book.querySelector(".notebook__role");
     var countEl = book.querySelector(".notebook__count");
     var i = 0, timer = null;
@@ -107,7 +110,7 @@
     book.addEventListener("click", function () { stop(); step(); start(); });
     book.setAttribute("tabindex", "0");
     book.setAttribute("role", "button");
-    book.setAttribute("aria-label", "Change the role");
+    book.setAttribute("aria-label", book.getAttribute("data-role-label") || "Change the role");
     book.addEventListener("keydown", function (ev) {
       if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); stop(); step(); start(); }
     });
@@ -163,6 +166,15 @@
         toggle.setAttribute("aria-expanded", "false");
         document.body.style.overflow = "";
       }
+    });
+  }
+
+  /* ---------- language switch: remember the choice ---------- */
+  var sw = document.querySelector(".langswitch");
+  if (sw) {
+    sw.addEventListener("click", function () {
+      var set = sw.getAttribute("data-set");
+      if (set) { try { localStorage.setItem("ok:lang", set); } catch (e) {} }
     });
   }
 
