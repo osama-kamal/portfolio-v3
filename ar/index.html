@@ -5,12 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أسامة كمال — مطوّر full-stack</title>
 <meta name="description" content="أسامة كمال، مطوّر full-stack في القاهرة. منصّات للعملاء ومشاريع بنيتها بنفسي، من الفكرة إلى التشغيل.">
-<meta name="theme-color" content="#eae6e1">
+<meta name="theme-color" content="#eae6e1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="أسامة كمال — مطوّر full-stack">
 <meta property="og:description" content="أسامة كمال، مطوّر full-stack في القاهرة. منصّات للعملاء ومشاريع بنيتها بنفسي، من الفكرة إلى التشغيل.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151413'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' fill='%23f6f3ef' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem('ok:theme');
+      var d = s ? s === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+  })();
+</script>
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../rtl.css">
@@ -38,6 +48,7 @@
     </nav>
     <div class="nav__right">
       <a class="langswitch" href="../index.html" data-set="en" hreflang="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"></path></svg><span class="langswitch__text">English</span></a>
+      <button class="themeswitch" type="button" aria-pressed="false" aria-label="التبديل إلى الوضع الداكن" title="التبديل إلى الوضع الداكن" data-label-dark="التبديل إلى الوضع الداكن" data-label-light="التبديل إلى الوضع الفاتح"><svg class="themeswitch__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6Z"></path></svg><svg class="themeswitch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.1"></circle><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"></path></svg></button>
       <span class="clock"><span class="clock__label">التوقيت المحلي</span> <b id="clock">--:--</b> <span class="dot">&middot;</span> <span id="clockDate"></span></span>
       <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="فتح القائمة"><span></span><span></span></button>
     </div>
