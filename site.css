@@ -354,3 +354,14 @@ html[data-theme="dark"] .door__rose{background:radial-gradient(circle at 34% 28%
 html[data-theme="dark"] .door__lever{background:linear-gradient(180deg,#e8d6a8,#b2955c 58%,#77633a)}
 html[data-theme="dark"] .door__hinge{background:linear-gradient(180deg,#c8b183,#7d6b47 55%,#a8916a)}
 html[data-theme="dark"] .work-card__media{box-shadow:0 30px 50px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.07)}
+
+/* home page: the "short version" + "what I work with" row.
+   Two cards on desktop; one card split by a hairline below the mobile breakpoint. */
+.row-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:clamp(26px,5vw,72px)}
+@media (max-width:720px){
+  .row-split{grid-template-columns:minmax(0,1fr);gap:0;justify-items:stretch}
+  .row-split > .block:first-child{border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:20px}
+  .row-split > .block:last-child{border-top-left-radius:0;border-top-right-radius:0;border-top:1px solid var(--line-soft);padding-top:20px}
+  .row-split .tags{margin-top:14px;gap:7px}
+  .row-split .tag{padding:5px 11px;font-size:12.5px}
+}
