@@ -31,7 +31,9 @@
 <script>
   document.documentElement.classList.add('js');
   try {
-    if (localStorage.getItem('ok:lang') === 'ar') { location.replace('ar/index.html'); }
+    /* the stored language applies only on arrival at the site root, never to a link or to in-site navigation */
+    var fromSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
+    if (!fromSite && localStorage.getItem('ok:lang') === 'ar') { location.replace('ar/index.html' + location.hash); }
   } catch (e) {}
   try {
     var arrived = sessionStorage.getItem('ok:arrive');
