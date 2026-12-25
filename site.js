@@ -155,17 +155,24 @@
   var toggle = document.querySelector(".nav__toggle");
   var links = document.getElementById("navLinks");
   if (toggle && links) {
+    var nav = document.querySelector(".nav");
+    var closeMenu = function () {
+      links.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      if (nav) nav.classList.remove("is-menu-open");
+      document.body.style.overflow = "";
+    };
     toggle.addEventListener("click", function () {
       var open = links.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (nav) nav.classList.toggle("is-menu-open", open);
       document.body.style.overflow = open ? "hidden" : "";
     });
     links.addEventListener("click", function (ev) {
-      if (ev.target.tagName === "A") {
-        links.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      }
+      if (ev.target.tagName === "A") closeMenu();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && links.classList.contains("is-open")) closeMenu();
     });
   }
 
@@ -177,6 +184,35 @@
       if (set) { try { localStorage.setItem("ok:lang", set); } catch (e) {} }
     });
   }
+
+  /* ---------- dark mode: follows the system until the visitor picks ---------- */
+  var themeBtn = document.querySelector(".themeswitch");
+  var root = document.documentElement;
+  function themeLabels(t) {
+    if (!themeBtn) return;
+    var dark = t === "dark";
+    var toDark = themeBtn.getAttribute("data-label-dark") || "Switch to dark mode";
+    var toLight = themeBtn.getAttribute("data-label-light") || "Switch to light mode";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeBtn.setAttribute("aria-label", dark ? toLight : toDark);
+    themeBtn.setAttribute("title", dark ? toLight : toDark);
+  }
+  themeLabels(root.getAttribute("data-theme") || "light");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try { localStorage.setItem("ok:theme", next); } catch (e) {}
+      root.setAttribute("data-theme", next);
+      themeLabels(next);
+    });
+  }
+  try {
+    if (!localStorage.getItem("ok:theme") && window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onSys = function (e) { var t = e.matches ? "dark" : "light"; root.setAttribute("data-theme", t); themeLabels(t); };
+      if (mq.addEventListener) { mq.addEventListener("change", onSys); } else if (mq.addListener) { mq.addListener(onSys); }
+    }
+  } catch (e) {}
 
   /* ---------- contact form -> mail app ---------- */
   var form = document.getElementById("contactForm");
