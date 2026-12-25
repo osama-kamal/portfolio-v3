@@ -4,17 +4,29 @@
   var root = document.documentElement;
 
   /* ---------- arrival: the door you came through closes behind you ---------- */
+  var arriveKey = null;
   try {
     var arrived = sessionStorage.getItem("ok:arrive");
     if (arrived) {
+      arriveKey = arrived;
       root.classList.add("arrive");
       root.setAttribute("data-arrive", arrived);
       sessionStorage.removeItem("ok:arrive");
     }
   } catch (e) {}
+  arriveKey = arriveKey || root.getAttribute("data-arrive");
+  if (arriveKey) {
+    /* the arrival is a one-off. The class is also set by the inline head script, so clear it
+       here for either path: left on, its filled sheet animation keeps overriding the sheet
+       transform and the next walk-through's zoom never shows. */
+    window.setTimeout(function () {
+      root.classList.remove("arrive");
+      root.removeAttribute("data-arrive");
+    }, 1300);
+  }
 
   function markArrival() {
-    var key = root.getAttribute("data-arrive");
+    var key = root.getAttribute("data-arrive") || arriveKey;
     if (!key) return;
     var door = document.querySelector('.doorway[data-key="' + key + '"] .door');
     if (!door) return;
@@ -194,18 +206,48 @@
     });
   }
 
-  /* ---------- the cord: pull it and the light changes ---------- */
+  /* ---------- the cord: drag it down for dark, back up for light ---------- */
   var cord = document.querySelector(".cord");
   if (cord) {
-    cord.addEventListener("click", function () {
-      if (!reduce.matches) {
-        cord.classList.remove("is-pulled");
-        void cord.offsetWidth;
-        cord.classList.add("is-pulled");
-        window.setTimeout(function () { cord.classList.remove("is-pulled"); }, 800);
-      }
-      toggleTheme();
+    var cordDown = parseFloat(getComputedStyle(cord).getPropertyValue("--cord-down")) || 30;
+    var cordDragging = false, cordStartY = 0, cordStartPull = 0, cordPull = 0;
+    var cordIsDark = function () { return document.documentElement.getAttribute("data-theme") === "dark"; };
+    var cordSet = function (v) { cord.style.setProperty("--pull", v + "px"); };
+    var cordSettle = function () {
+      cord.style.transition = "";
+      void cord.offsetHeight;
+      cord.style.removeProperty("--pull");
+    };
+    cord.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      cordDragging = true;
+      cordStartY = e.clientY;
+      cordStartPull = cordIsDark() ? cordDown : 0;
+      cordPull = cordStartPull;
+      cord.style.transition = "none";
+      cordSet(cordPull);
+      try { cord.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
     });
+    cord.addEventListener("pointermove", function (e) {
+      if (!cordDragging) return;
+      cordPull = Math.max(0, Math.min(cordStartPull + cordDown + 16, cordStartPull + (e.clientY - cordStartY)));
+      cordSet(cordPull);
+      e.preventDefault();
+    });
+    var cordEnd = function (e) {
+      if (!cordDragging) return;
+      cordDragging = false;
+      if (cordPull - cordStartPull >= cordDown * 0.75) toggleTheme();
+      cordSettle();
+      if (e && e.pointerId != null) { try { cord.releasePointerCapture(e.pointerId); } catch (err) {} }
+    };
+    cord.addEventListener("pointerup", cordEnd);
+    cord.addEventListener("pointercancel", cordEnd);
+    cord.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); toggleTheme(); }
+    });
+    cord.addEventListener("dragstart", function (e) { e.preventDefault(); });
   }
 
   /* ---------- mobile nav ---------- */
@@ -246,7 +288,7 @@
   var themeBtn = document.querySelector(".themeswitch");
   var cordBtn = document.querySelector(".cord");
   var root = document.documentElement;
-  function syncTheme(t) {
+  function syncTheme(t, silent) {
     var dark = t === "dark";
     [themeBtn, cordBtn].forEach(function (btn) {
       if (!btn) return;
@@ -256,14 +298,22 @@
       btn.setAttribute("aria-label", dark ? toLight : toDark);
       btn.setAttribute("title", dark ? toLight : toDark);
     });
+    var live = document.getElementById("themeStatus");
+    if (live && !silent) {
+      var on = (cordBtn && cordBtn.getAttribute("data-state-dark")) || "Dark mode on";
+      var off = (cordBtn && cordBtn.getAttribute("data-state-light")) || "Dark mode off";
+      live.textContent = dark ? on : off;
+    }
+  }
+  function setTheme(t) {
+    try { localStorage.setItem("ok:theme", t); } catch (e) {}
+    root.setAttribute("data-theme", t);
+    syncTheme(t);
   }
   function toggleTheme() {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    try { localStorage.setItem("ok:theme", next); } catch (e) {}
-    root.setAttribute("data-theme", next);
-    syncTheme(next);
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
   }
-  syncTheme(root.getAttribute("data-theme") || "light");
+  syncTheme(root.getAttribute("data-theme") || "light", true);
   if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
   try {
     if (!localStorage.getItem("ok:theme") && window.matchMedia) {
