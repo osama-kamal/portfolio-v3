@@ -72,10 +72,14 @@
     window.setTimeout(function () {
       var r = opening.getBoundingClientRect();
       var dr = door.getBoundingClientRect();
-      var gapL = Math.min(Math.max(dr.right, r.left), r.right - 6);
-      var gw = Math.max(r.right - gapL, 10), gh = r.height;
+      /* the lit gap is on whichever side the door leaves open: the right in LTR, the left in RTL */
+      var freeR = r.right - Math.min(dr.right, r.right), freeL = Math.max(dr.left, r.left) - r.left;
+      var gapA, gapB;
+      if (freeL > freeR) { gapA = r.left; gapB = Math.max(Math.min(dr.left, r.right), r.left + 6); }
+      else { gapA = Math.min(Math.max(dr.right, r.left), r.right - 6); gapB = r.right; }
+      var gw = Math.max(gapB - gapA, 10), gh = r.height;
       if (gh < 10) { go(); return; }
-      var cx = (gapL + r.right) / 2, cy = r.top + gh * 0.5;
+      var cx = (gapA + gapB) / 2, cy = r.top + gh * 0.5;
       var sEnd = Math.max(window.innerWidth / gw, window.innerHeight / gh) * 1.15;
       var tx = window.innerWidth / 2 - cx, ty = window.innerHeight / 2 - cy;
       var sr = sheet.getBoundingClientRect();
