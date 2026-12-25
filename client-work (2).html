@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client work - Osama Kamal</title>
+<meta name="description" content="Fahem and the Academy LMS: the platforms Osama Kamal built for other people.">
+<meta name="theme-color" content="#eae6e1">
+<meta property="og:title" content="Client work - Osama Kamal">
+<meta property="og:description" content="Fahem and the Academy LMS: the platforms Osama Kamal built for other people.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151413'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' fill='%23f6f3ef' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    var arrived = sessionStorage.getItem('ok:arrive');
+    if (arrived) {
+      document.documentElement.classList.add('arrive');
+      document.documentElement.setAttribute('data-arrive', arrived);
+      sessionStorage.removeItem('ok:arrive');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="nav">
+    <a class="nav__brand" href="index.html">Osama Kamal</a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html">Home</a><a href="client-work.html" aria-current="page">Client work</a><a href="own-projects.html">My own projects</a><a href="story.html">My story</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <span class="clock"><span class="clock__label">Local time</span> <b id="clock">--:--</b> <span class="dot">&middot;</span> <span id="clockDate"></span></span>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <a class="back" href="index.html#doors" data-transition data-key="client">
+    <span aria-hidden="true">&larr;</span> Back to the doors
+  </a>
+
+  <main id="main">
+    <section class="pagehead">
+      <p class="eyebrow">Door 01 &middot; Client work</p>
+      <h1 class="pagehead__title">Client work</h1>
+      <p class="pagehead__lede">Platforms I built for other people: an academy&rsquo;s learning system, and the one I&rsquo;m building now. Both Arabic-first, both modelled around how the work actually runs rather than translated from an English template.</p>
+      <div class="pagehead__meta"><span>2 projects</span><span>Arabic-first</span><span>Next.js &amp; NestJS</span><span>Client platforms</span></div>
+    </section>
+    <section class="cards cards--left">
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">EdTech &middot; LMS <span class="chip">Client work</span></p>
+            <h2 class="work-card__title">Academy LMS</h2>
+            <p class="work-card__sub">An Arabic-first learning platform for a teaching academy.</p>
+            <p class="work-card__body">Courses and lectures, exams, student subscriptions and payments, plus the admin panel that runs the whole thing. It was built for one academy's own lessons, in Arabic, rather than as a translated template.</p><p class="work-card__body">Roles are separated at the permission level, so an admin, a teacher and a student each see a different system, and a wallet covers subscriptions and renewals.</p>
+            
+            <ul class="tags"><li class="tag">Courses &amp; lectures</li><li class="tag">Exams</li><li class="tag">Subscriptions</li><li class="tag">Wallet &amp; payments</li><li class="tag">Role permissions</li><li class="tag">Admin panel</li></ul>
+            <p class="note"><strong>Note</strong> Built for a single academy, not sold as a public product.</p>
+            <div class="work-card__links"><a class="link" href="https://platform-virid-beta.vercel.app" target="_blank" rel="noopener noreferrer">Open the platform <span aria-hidden="true">&rarr;</span></a></div>
+          </div>
+          <figure class="work-card__media"><img src="shot-lms.jpg" alt="Academy LMS landing page in Arabic" loading="lazy"></figure>
+        </article>
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">EdTech &middot; platform <span class="chip">In progress</span></p>
+            <h2 class="work-card__title">Fahem</h2>
+            <p class="work-card__sub">An Arabic-first learning platform for every school year, from Grade 5 Primary to Grade 12.</p>
+            <p class="work-card__body">One platform serving students from Grade 5 Primary through Grade 12, covering four educational tracks: National, Language Schools, International, and Baccalaureate. Bringing all four tracks together within a single, unified system is a major part of what has kept the platform in development since July.</p><p class="work-card__body">A TypeScript monorepo: a NestJS API over PostgreSQL with Prisma, a Next.js and React front end in Tailwind CSS v4, Redis and BullMQ for background jobs, and Docker for the whole stack.</p><p class="work-card__body">The AI layer is planned as a second phase: quiz generation, lesson summaries and a Q&amp;A assistant for students. It is not built yet.</p>
+            
+            <ul class="tags"><li class="tag">Next.js</li><li class="tag">NestJS</li><li class="tag">PostgreSQL</li><li class="tag">Prisma</li><li class="tag">TypeScript</li><li class="tag">Tailwind</li><li class="tag">Redis</li><li class="tag">Docker</li></ul>
+            <p class="note"><strong>Still being built.</strong> This is the project I'm building now, not a finished product, so there is no demo to open yet.</p>
+            
+          </div>
+          <figure class="work-card__media"><img src="shot-fahem.jpg" alt="Fahem landing page with Arabic typography" loading="lazy"></figure>
+        </article>
+    </section>
+  </main>
+  <footer class="footer">
+    <span class="footer__mark">Osama Kamal</span>
+    <div class="footer__links">
+      <a href="mailto:osamahamroush9@gmail.com">osamahamroush9@gmail.com</a>
+      <a href="https://www.linkedin.com/in/osama-hamroush" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="osama-kamal-cv.pdf" download="Osama Kamal - CV.pdf">CV</a>
+      <a href="https://github.com/osama-kamal" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

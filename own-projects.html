@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My own projects - Osama Kamal</title>
+<meta name="description" content="Vendbase, a pharmacy ERP and a dental clinic system: three projects Osama Kamal built for himself.">
+<meta name="theme-color" content="#eae6e1">
+<meta property="og:title" content="My own projects - Osama Kamal">
+<meta property="og:description" content="Vendbase, a pharmacy ERP and a dental clinic system: three projects Osama Kamal built for himself.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151413'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' fill='%23f6f3ef' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    var arrived = sessionStorage.getItem('ok:arrive');
+    if (arrived) {
+      document.documentElement.classList.add('arrive');
+      document.documentElement.setAttribute('data-arrive', arrived);
+      sessionStorage.removeItem('ok:arrive');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="nav">
+    <a class="nav__brand" href="index.html">Osama Kamal</a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html">Home</a><a href="client-work.html">Client work</a><a href="own-projects.html" aria-current="page">My own projects</a><a href="story.html">My story</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <span class="clock"><span class="clock__label">Local time</span> <b id="clock">--:--</b> <span class="dot">&middot;</span> <span id="clockDate"></span></span>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <a class="back" href="index.html#doors" data-transition data-key="own">
+    <span aria-hidden="true">&larr;</span> Back to the doors
+  </a>
+
+  <main id="main">
+    <section class="pagehead">
+      <p class="eyebrow">Door 02 &middot; My own projects</p>
+      <h1 class="pagehead__title">My own projects</h1>
+      <p class="pagehead__lede">Software I built for myself: to learn a stack end to end and to test an idea properly. Three projects, each shipped far enough that you can open it and use it, and each honest about where it actually stands.</p>
+      <div class="pagehead__meta"><span>3 projects</span><span>React &amp; Node</span><span>Arabic + English</span><span>Demos you can open</span></div>
+    </section>
+    <section class="cards cards--left">
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">SaaS &middot; e-commerce <span class="chip">Demo</span></p>
+            <h2 class="work-card__title">Vendbase</h2>
+            <p class="work-card__sub">Multi-tenant e-commerce, built as a product rather than a store.</p>
+            <p class="work-card__body">Each vendor gets an isolated storefront on the same codebase: their own products, orders and settings, separated at the data level instead of by hiding a menu.</p><p class="work-card__body">Prices and totals are calculated on the server, so a cart can't be rewritten from the browser. Refunds and subscription plans live in the vendor dashboard, and the storefront below is the demo store you can walk through.</p>
+            <p class="work-card__body" style="margin-top:10px;font-size:14px">Built with React, Node.js, Express, MongoDB</p>
+            <ul class="tags"><li class="tag">Isolated storefronts</li><li class="tag">Server-side pricing</li><li class="tag">Refunds</li><li class="tag">Subscription plans</li><li class="tag">Vendor dashboard</li></ul>
+            <p class="note"><strong>Note</strong> Runs on a public demo deployment. Not launched as a business.</p>
+            <div class="work-card__links"><a class="link" href="https://vendbase-demo.vercel.app/s/demo-store" target="_blank" rel="noopener noreferrer">Open the demo <span aria-hidden="true">&rarr;</span></a></div>
+          </div>
+          <figure class="work-card__media"><img src="shot-vendbase.jpg" alt="Vendbase storefront with a product grid and cart" loading="lazy"></figure>
+        </article>
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">HealthTech &middot; ERP <span class="chip">Working demo</span></p>
+            <h2 class="work-card__title">Pharmacy ERP</h2>
+            <p class="work-card__sub">A pharmacy that runs from one screen, in two languages.</p>
+            <p class="work-card__body">Point of sale, inventory that tracks batches and expiry dates, supplier records and customer accounts. Reports cover sales, stock levels and what is about to expire.</p><p class="work-card__body">The whole interface works in Arabic and English, including receipts and printed reports, so nothing has to be re-learned when the language changes at the counter.</p>
+            
+            <ul class="tags"><li class="tag">POS</li><li class="tag">Batch &amp; expiry</li><li class="tag">Suppliers</li><li class="tag">Customer accounts</li><li class="tag">Reports</li><li class="tag">Arabic + English</li></ul>
+            <p class="note"><strong>Note</strong> Runs on demo data. Not connected to a live pharmacy.</p>
+            <div class="work-card__links"><a class="link" href="https://pharmacy-management-system-xi-ochre.vercel.app" target="_blank" rel="noopener noreferrer">Open the demo <span aria-hidden="true">&rarr;</span></a></div>
+          </div>
+          <figure class="work-card__media"><img src="shot-pharmacy.jpg" alt="Pharmacy ERP dashboard showing sales and stock figures" loading="lazy"></figure>
+        </article>
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">Healthcare &middot; clinic <span class="chip">Demo</span></p>
+            <h2 class="work-card__title">Dental Clinic</h2>
+            <p class="work-card__sub">Patient files, appointments and treatment plans for a dental practice.</p>
+            <p class="work-card__body">Patient records with treatment history, appointment booking, treatment plans built on a dental chart, invoices and payments, and stock for materials. Reports sit on top of the same data.</p><p class="work-card__body">It runs on the reception PC and the doctor's machine, prints the documents a clinic hands to a patient, and includes backup and restore rather than leaving that to a folder of copies.</p>
+            
+            <ul class="tags"><li class="tag">Patient files</li><li class="tag">Appointments</li><li class="tag">Dental chart</li><li class="tag">Invoicing</li><li class="tag">Material stock</li><li class="tag">Printing &amp; PDF</li><li class="tag">Backup &amp; restore</li></ul>
+            <p class="note"><strong>Note</strong> Tested with demo data on Windows, including printing and backup. Not installed in a live clinic yet.</p>
+            <div class="work-card__links"><a class="link" href="https://dental-clinic-demo-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Open the demo <span aria-hidden="true">&rarr;</span></a></div>
+          </div>
+          <figure class="work-card__media"><img src="shot-dental.jpg" alt="Dental clinic dashboard in Arabic with appointments and patient counts" loading="lazy"></figure>
+        </article>
+    </section>
+  </main>
+  <footer class="footer">
+    <span class="footer__mark">Osama Kamal</span>
+    <div class="footer__links">
+      <a href="mailto:osamahamroush9@gmail.com">osamahamroush9@gmail.com</a>
+      <a href="https://www.linkedin.com/in/osama-hamroush" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="osama-kamal-cv.pdf" download="Osama Kamal - CV.pdf">CV</a>
+      <a href="https://github.com/osama-kamal" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My story - Osama Kamal</title>
+<meta name="description" content="Osama Kamal: computer-science graduate, class of 2026, Cairo. How he got to full-stack work and what he is looking for.">
+<meta name="theme-color" content="#eae6e1">
+<meta property="og:title" content="My story - Osama Kamal">
+<meta property="og:description" content="Osama Kamal: computer-science graduate, class of 2026, Cairo. How he got to full-stack work and what he is looking for.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151413'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' fill='%23f6f3ef' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    var arrived = sessionStorage.getItem('ok:arrive');
+    if (arrived) {
+      document.documentElement.classList.add('arrive');
+      document.documentElement.setAttribute('data-arrive', arrived);
+      sessionStorage.removeItem('ok:arrive');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="nav">
+    <a class="nav__brand" href="index.html">Osama Kamal</a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html">Home</a><a href="client-work.html">Client work</a><a href="own-projects.html">My own projects</a><a href="story.html" aria-current="page">My story</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <span class="clock"><span class="clock__label">Local time</span> <b id="clock">--:--</b> <span class="dot">&middot;</span> <span id="clockDate"></span></span>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pagehead">
+      <p class="eyebrow">My story</p>
+      <h1 class="pagehead__title">A graduate who would rather ship than describe.</h1>
+      <p class="pagehead__lede">I'm Osama Kamal. I finished a computer-science degree in 2026 and spent most of it building applications for real workflows instead of exercises for a grade.</p>
+    </section>
+    <section class="prose">
+      <div class="block">
+        <h2>The interesting part is the part nobody screenshots</h2>
+        <p>I studied computer science at <strong>Menoufia National University</strong>, graduating in 2026 with a focus on the Internet of Things and big-data analysis. Between coursework and side projects I settled on the web, because it is the shortest path from an idea to something a person can open and use.</p>
+        <p>Since then the work has been mostly management software: a pharmacy system, a dental clinic application, a multi-tenant e-commerce platform, and learning platforms in Arabic. Most of it is full-stack in the ordinary sense. React or Next.js in front, Node and Express behind, PostgreSQL or MongoDB underneath.</p>
+        <p>The part I keep coming back to is the unglamorous middle. A clinic does not care that the animation is smooth if the receipt prints wrong, and a pharmacy does not care about the design system when a batch expires on the shelf.</p>
+      </div>
+      <div class="block">
+        <h2>Education &amp; training</h2>
+        <div class="timeline">
+          <div class="tl"><span class="tl__year">2022</span><div><div class="tl__title">BSc Computer Science, Menoufia National University</div><div class="tl__sub">Internet of Things and big-data analytics track, 2022 to 2026.</div></div></div>
+          <div class="tl"><span class="tl__year">2024</span><div><div class="tl__title">Frontend Development, Digital Egypt Pioneers Initiative (DEPI)</div></div></div>
+          <div class="tl"><span class="tl__year">2025</span><div><div class="tl__title">Backend Web Development (Node.js), Maharah Tech</div></div></div>
+          <div class="tl"><span class="tl__year">2026</span><div><div class="tl__title">Web Development using React, Information Technology Institute (ITI)</div></div></div>
+          <div class="tl"><span class="tl__year">Now</span><div><div class="tl__title">Building, and looking for a junior role</div><div class="tl__sub">Management systems, an Arabic-first learning platform, and freelance work for small businesses.</div></div></div>
+        </div>
+      </div>
+      <div class="block">
+        <h2>The facts, without the adjectives</h2>
+        <dl class="facts">
+          <div class="fact"><dt>Based in</dt><dd>Cairo, Egypt</dd></div>
+          <div class="fact"><dt>Studied</dt><dd>Computer Science, Menoufia National University, 2022 to 2026</dd></div>
+          <div class="fact"><dt>Focus</dt><dd>Internet of Things and big-data analysis</dd></div>
+          <div class="fact"><dt>Builds with</dt><dd>React, Next.js, Node, Express, PostgreSQL, MongoDB, TypeScript</dd></div>
+          <div class="fact"><dt>Languages</dt><dd>Arabic (native), English (upper-intermediate)</dd></div>
+          <div class="fact"><dt>Open to</dt><dd>Junior full-stack and back-end roles, freelance projects</dd></div>
+        </dl>
+        <p style="margin-top:22px"><a class="link" href="contact.html">Get in touch <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <span class="footer__mark">Osama Kamal</span>
+    <div class="footer__links">
+      <a href="mailto:osamahamroush9@gmail.com">osamahamroush9@gmail.com</a>
+      <a href="https://www.linkedin.com/in/osama-hamroush" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="osama-kamal-cv.pdf" download="Osama Kamal - CV.pdf">CV</a>
+      <a href="https://github.com/osama-kamal" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

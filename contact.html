@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact - Osama Kamal</title>
+<meta name="description" content="Email, phone and location for Osama Kamal, full-stack developer in Cairo.">
+<meta name="theme-color" content="#eae6e1">
+<meta property="og:title" content="Contact - Osama Kamal">
+<meta property="og:description" content="Email, phone and location for Osama Kamal, full-stack developer in Cairo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151413'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' fill='%23f6f3ef' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    var arrived = sessionStorage.getItem('ok:arrive');
+    if (arrived) {
+      document.documentElement.classList.add('arrive');
+      document.documentElement.setAttribute('data-arrive', arrived);
+      sessionStorage.removeItem('ok:arrive');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="nav">
+    <a class="nav__brand" href="index.html">Osama Kamal</a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html">Home</a><a href="client-work.html">Client work</a><a href="own-projects.html">My own projects</a><a href="story.html">My story</a><a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <span class="clock"><span class="clock__label">Local time</span> <b id="clock">--:--</b> <span class="dot">&middot;</span> <span id="clockDate"></span></span>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pagehead">
+      <p class="eyebrow">Contact</p>
+      <h1 class="pagehead__title">Tell me what you're building.</h1>
+      <p class="pagehead__lede">A junior role, a system that needs building, or a question about something on this site. Email reaches me fastest, and I answer in Arabic or English.</p>
+    </section>
+    <section class="prose">
+      <div class="contact-grid">
+        <div class="block">
+          <h2>Write to me</h2>
+          <form id="contactForm">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="topic">What is this about</label>
+              <select id="topic" name="topic">
+                <option>A junior full-stack or back-end role</option>
+                <option>A freelance project</option>
+                <option>Contract or part-time work</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+            <div style="margin-top:20px"><button class="btn btn--dark" type="submit">Open in mail app <span class="btn__arrow" aria-hidden="true">&rarr;</span></button></div>
+            <p class="note" style="margin-top:16px">This form has no server behind it. It opens your email app with the message already written.</p>
+          </form>
+        </div>
+        <div class="block">
+          <h2>Or straight to me</h2>
+          <div class="contact-list">
+            <div class="contact-row"><span>Email</span><a href="mailto:osamahamroush9@gmail.com">osamahamroush9@gmail.com</a></div>
+            <div class="contact-row"><span>Phone</span><a href="tel:+201033928114">+20 103 392 8114</a></div>
+            <div class="contact-row"><span>Location</span><span style="font-family:inherit;font-size:inherit;letter-spacing:0;text-transform:none;color:var(--ink)">Cairo, Egypt</span></div>
+            <div class="contact-row"><span>GitHub</span><a href="https://github.com/osama-kamal" target="_blank" rel="noopener noreferrer">github.com/osama-kamal</a></div>
+          </div>
+          <p class="note" style="margin-top:20px">Working in Arabic or English. Freelance projects start with a short call and a written scope, so neither of us guesses.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <span class="footer__mark">Osama Kamal</span>
+    <div class="footer__links">
+      <a href="mailto:osamahamroush9@gmail.com">osamahamroush9@gmail.com</a>
+      <a href="https://www.linkedin.com/in/osama-hamroush" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="osama-kamal-cv.pdf" download="Osama Kamal - CV.pdf">CV</a>
+      <a href="https://github.com/osama-kamal" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
