@@ -47,6 +47,9 @@ html[dir="rtl"] .skillcard{right:auto;left:31%}
 html[dir="rtl"] .skillcard__v{text-align:left}
 html[dir="rtl"] .notebook__count{right:auto;left:22px}
 html[dir="rtl"] .cord{right:auto;left:clamp(10px,1.6vw,18px)}
+@media (max-width:720px){
+  html[dir="rtl"] .cord{right:auto;left:4px}
+}
 html[dir="rtl"] .btn__arrow{transform:scaleX(-1)}
 html[dir="rtl"] .btn:hover .btn__arrow{transform:scaleX(-1) translateX(3px)}
 
@@ -81,3 +84,31 @@ html[dir="rtl"] .timeline .tl{border-top:1px solid var(--line-soft)}
   html[dir="rtl"] .skillcard{left:10px;right:10px}
   html[dir="rtl"] .footer__links{margin-right:0}
 }
+
+/* hero figure, desktop: mirrored, the portrait is centred in the space beside the copy */
+@media (min-width:1081px){
+  html[dir="rtl"] .hero__figure{right:calc(var(--pad) + min(620px,52vw));left:0;justify-content:center}
+}
+
+/* hero status: Arabic runs in the Arabic face, no tracking, no uppercase */
+html[dir="rtl"] .hero__status{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;letter-spacing:0;text-transform:none}
+@media (min-width:721px){
+  html[dir="rtl"] .hero__status{left:auto;right:0}
+}
+
+/* doors: the panel hinges on the right, so it swings the other way (mirror of the LTR door) */
+@media (max-width:720px){
+  html[dir="rtl"] .door{transform:rotateY(-14deg)}
+}
+html[dir="rtl"] .doorway:hover .door,
+html[dir="rtl"] .doorway:focus-visible .door{transform:rotateY(-34deg)}
+html[dir="rtl"] .doorway.is-pressing .door{transform:rotateY(-48deg)}
+html[dir="rtl"] .doorway.is-opening .door{transform:rotateY(-70deg)}
+html[dir="rtl"] .door.is-closing{animation-name:doorCloseRtl}
+@keyframes doorCloseRtl{0%{transform:rotateY(-70deg)}70%{transform:rotateY(4deg)}100%{transform:rotateY(0deg)}}
+
+/* doors: the light in the opening comes from the same side as the hinge, so mirror it */
+html[dir="rtl"] .doorway__opening{background:radial-gradient(125% 85% at 26% 22%,#fdf7ec 0%,#e2d8c9 38%,#b3a898 68%,#6f675d 100%)}
+html[dir="rtl"][data-theme="dark"] .doorway__opening{background:radial-gradient(125% 85% at 26% 22%,#6d5c42 0%,#3d3427 38%,#231f19 68%,#0f0e0c 100%)}
+html[dir="rtl"] .room__glow{background:linear-gradient(280deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.15) 42%,rgba(255,255,255,0) 62%)}
+html[dir="rtl"] .doorway.is-opening .doorway__opening::after{background:radial-gradient(130% 95% at 36% 38%,rgba(255,253,247,.98) 0%,rgba(255,247,228,.74) 40%,rgba(255,243,220,0) 76%)}
