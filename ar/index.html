@@ -48,9 +48,9 @@
 <body>
 <div class="sheet">
   <header class="nav">
-    <a class="nav__brand" href="../index.html">أسامة كمال</a>
+    <a class="nav__brand" href="index.html">أسامة كمال</a>
     <nav class="nav__links" id="navLinks" aria-label="القائمة">
-      <a href="../index.html" aria-current="page">الرئيسية</a><a href="../client-work.html">أعمال العملاء</a><a href="../own-projects.html">مشاريعي</a><a href="../story.html">قصتي</a><a href="../contact.html">تواصل</a>
+      <a href="index.html" aria-current="page">الرئيسية</a><a href="client-work.html">أعمال العملاء</a><a href="own-projects.html">مشاريعي</a><a href="story.html">قصتي</a><a href="contact.html">تواصل</a>
     </nav>
     <div class="nav__right">
       <a class="langswitch" href="../index.html" data-set="en" hreflang="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"></path></svg><span class="langswitch__text">English</span></a>
@@ -74,9 +74,10 @@
             </div>
           </div>
           <div class="hero__actions">
-            <a class="btn btn--dark" href="../contact.html">وظّفني <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--dark" href="contact.html">وظّفني <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
             <a class="btn btn--ghost" href="#doors">اطّلع على أعمالي</a>
           </div>
+          <p class="hero__status">متاح لوظائف junior وعمل حر</p>
           <button class="skillpill" aria-expanded="false" aria-controls="skillcard">بطاقة مهاراتي</button>
           <div class="skillcard" id="skillcard">
             <div class="skillcard__row"><span class="skillcard__k">المقر</span><span class="skillcard__v">القاهرة، مصر</span></div>
@@ -96,10 +97,10 @@
         <span>متاح للعمل</span>
         <a class="scrollcue" href="#doors">انزل للاستكشاف <span aria-hidden="true">&darr;</span></a>
       </div>
-      <div class="cord" aria-hidden="true">
-        <span class="cord__rope"></span>
-        <span class="cord__knob"></span>
-      </div>
+      <button class="cord" type="button" aria-pressed="false" aria-label="التبديل إلى الوضع الداكن" title="التبديل إلى الوضع الداكن" data-label-dark="التبديل إلى الوضع الداكن" data-label-light="التبديل إلى الوضع الفاتح">
+        <span class="cord__rope" aria-hidden="true"></span>
+        <span class="cord__knob" aria-hidden="true"></span>
+      </button>
     </section>
 
     <section class="doors" id="doors">
@@ -109,7 +110,7 @@
         <p class="section__sub">منصّات العملاء والعمل الحر خلف أحدهما، ومشاريعي التي بنيتها لنفسي خلف الآخر. الشخص نفسه، ونوع مختلف من التكليف.</p>
       </div>
       <div class="doors__grid">
-        <a class="doorway" href="../client-work.html" data-transition data-key="client">
+        <a class="doorway" href="client-work.html" data-transition data-key="client">
           <span class="doorway__plate"><span>الباب 01</span><span>مشروعان</span></span>
           <span class="doorway__wall">
             <span class="doorway__casing">
@@ -139,7 +140,7 @@
             <span class="doorway__enter">افتح هذا الباب <span aria-hidden="true">&rarr;</span></span>
           </span>
         </a>
-        <a class="doorway" href="../own-projects.html" data-transition data-key="own">
+        <a class="doorway" href="own-projects.html" data-transition data-key="own">
           <span class="doorway__plate"><span>الباب 02</span><span>ثلاثة مشاريع</span></span>
           <span class="doorway__wall">
             <span class="doorway__casing">
@@ -179,14 +180,14 @@
           <h2 style="font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:0">باختصار</h2>
           <p>خلصت علوم حاسب في 2026 وقضيت معظمها أبني تطبيقات لشغل حقيقي مش تمارين درجات: منصة SaaS multi-tenant ببوابتين دفع و CI/CD، تطبيق Electron شغال offline وفيه 198 تست آلي، منصة تعليم شغالة لطلبة ثانوي، نظام صيدلية، وتطبيق عيادة أسنان.</p>
           <p>والحتة اللي برجع لها دايمًا هي الوسط غير اللامع. العيادة مش فارقة معاها إن الأنيميشن ناعم لو الفاتورة طلعت غلط.</p>
-          <p style="margin-top:18px"><a class="link" href="../story.html">اقرأ قصتي <span aria-hidden="true">&rarr;</span></a></p>
+          <p style="margin-top:18px"><a class="link" href="story.html">اقرأ قصتي <span aria-hidden="true">&rarr;</span></a></p>
         </div>
         <div class="block">
           <h2 style="font-size:clamp(1.2rem,1.8vw,1.4rem);letter-spacing:0">ما أعمل به</h2>
           <ul class="tags" style="margin-top:16px">
             <li class="tag">React</li><li class="tag">Next.js</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">PostgreSQL</li><li class="tag">MongoDB</li><li class="tag">Prisma</li><li class="tag">TypeScript</li><li class="tag">Tailwind</li><li class="tag">واجهات عربية أولًا</li>
           </ul>
-          <p style="margin-top:18px"><a class="link" href="../contact.html">قل لي ما تحتاجه <span aria-hidden="true">&rarr;</span></a></p>
+          <p style="margin-top:18px"><a class="link" href="contact.html">قل لي ما تحتاجه <span aria-hidden="true">&rarr;</span></a></p>
         </div>
       </div>
     </section>
