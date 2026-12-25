@@ -95,10 +95,11 @@
         <span>Available for work</span>
         <a class="scrollcue" href="#doors">Scroll to explore <span aria-hidden="true">&darr;</span></a>
       </div>
-      <button class="cord" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode">
+      <button class="cord" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" data-state-dark="Dark mode on" data-state-light="Dark mode off">
         <span class="cord__rope" aria-hidden="true"></span>
         <span class="cord__knob" aria-hidden="true"></span>
       </button>
+      <span class="sr-only" aria-live="polite" id="themeStatus"></span>
     </section>
 
     <section class="doors" id="doors">
