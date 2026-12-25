@@ -28,25 +28,80 @@
     if (ev.persisted) {
       root.classList.remove("arrive");
       document.body.classList.remove("is-leaving");
+      document.body.classList.remove("is-walking");
+      var sh = document.querySelector(".sheet");
+      if (sh) sh.style.transform = "";
+      var vl = document.querySelector(".walkveil");
+      if (vl) vl.style.opacity = "0";
       document.querySelectorAll(".doorway").forEach(function (d) { d.classList.remove("is-opening"); });
       document.querySelectorAll(".door.is-closing").forEach(function (d) { d.classList.remove("is-closing"); });
     }
   });
 
   /* ---------- door transitions ---------- */
+  /* walking through: the door swings, then the whole page scales up around the lit gap beside
+     the open door until the opening fills the screen, and the next page takes over from the
+     same colour. Mirrors the reference: 70 degree spring swing, then one exponential push. */
+  var WALK_SWING = 620, WALK_ZOOM = 1300;
+  function walkThrough(way, href) {
+    var go = function () { window.location.href = href; };
+    var sheet = document.querySelector(".sheet");
+    var opening = way.querySelector(".doorway__opening");
+    var door = way.querySelector(".door");
+    if (!sheet || !opening || !door) { window.setTimeout(go, WALK_SWING); return; }
+    var veil = document.querySelector(".walkveil");
+    if (!veil) {
+      veil = document.createElement("div");
+      veil.className = "walkveil";
+      veil.setAttribute("aria-hidden", "true");
+      document.body.appendChild(veil);
+    }
+    document.body.classList.add("is-walking");
+    window.setTimeout(function () {
+      var r = opening.getBoundingClientRect();
+      var dr = door.getBoundingClientRect();
+      var gapL = Math.min(Math.max(dr.right, r.left), r.right - 6);
+      var gw = Math.max(r.right - gapL, 10), gh = r.height;
+      if (gh < 10) { go(); return; }
+      var cx = (gapL + r.right) / 2, cy = r.top + gh * 0.5;
+      var sEnd = Math.max(window.innerWidth / gw, window.innerHeight / gh) * 1.15;
+      var tx = window.innerWidth / 2 - cx, ty = window.innerHeight / 2 - cy;
+      var sr = sheet.getBoundingClientRect();
+      sheet.style.transformOrigin = (cx - sr.left) + "px " + (cy - sr.top) + "px";
+      var ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      var t0 = performance.now();
+      var step = function (now) {
+        var p = Math.min(1, (now - t0) / WALK_ZOOM), e = ease(p), sc = Math.exp(Math.log(sEnd) * e);
+        var f = Math.min(1, e * 1.6);
+        sheet.style.transform = "translate(" + (tx * f).toFixed(2) + "px," + (ty * f).toFixed(2) + "px) scale(" + sc.toFixed(4) + ")";
+        veil.style.opacity = Math.max(0, (p - 0.55) / 0.45).toFixed(3);
+        if (p < 1) requestAnimationFrame(step); else go();
+      };
+      requestAnimationFrame(step);
+    }, WALK_SWING);
+  }
+
   document.querySelectorAll("a[data-transition]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
-      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      if (a.target && a.target !== "_self") return;
+      if (a.hasAttribute("download")) return;
       var href = a.getAttribute("href");
       if (!href || href.charAt(0) === "#") return;
       var key = a.getAttribute("data-key") || (a.closest(".doorway") && a.closest(".doorway").getAttribute("data-key")) || "";
       if (reduce.matches) { try { sessionStorage.setItem("ok:arrive", key); } catch (e) {} return; }
-      ev.preventDefault();
       var way = a.closest(".doorway");
-      if (way) way.classList.add("is-opening");
-      document.body.classList.add("is-leaving");
+      if (!way) {
+        ev.preventDefault();
+        document.body.classList.add("is-leaving");
+        try { sessionStorage.setItem("ok:arrive", key); } catch (e) {}
+        window.setTimeout(function () { window.location.href = href; }, 620);
+        return;
+      }
+      ev.preventDefault();
+      way.classList.add("is-opening");
       try { sessionStorage.setItem("ok:arrive", key); } catch (e) {}
-      window.setTimeout(function () { window.location.href = href; }, 620);
+      walkThrough(way, href);
     });
   });
 
@@ -139,15 +194,17 @@
     });
   }
 
-  /* ---------- the cord ---------- */
+  /* ---------- the cord: pull it and the light changes ---------- */
   var cord = document.querySelector(".cord");
   if (cord) {
     cord.addEventListener("click", function () {
-      if (reduce.matches) return;
-      cord.classList.remove("is-pulled");
-      void cord.offsetWidth;
-      cord.classList.add("is-pulled");
-      window.setTimeout(function () { cord.classList.remove("is-pulled"); }, 800);
+      if (!reduce.matches) {
+        cord.classList.remove("is-pulled");
+        void cord.offsetWidth;
+        cord.classList.add("is-pulled");
+        window.setTimeout(function () { cord.classList.remove("is-pulled"); }, 800);
+      }
+      toggleTheme();
     });
   }
 
@@ -187,29 +244,31 @@
 
   /* ---------- dark mode: follows the system until the visitor picks ---------- */
   var themeBtn = document.querySelector(".themeswitch");
+  var cordBtn = document.querySelector(".cord");
   var root = document.documentElement;
-  function themeLabels(t) {
-    if (!themeBtn) return;
+  function syncTheme(t) {
     var dark = t === "dark";
-    var toDark = themeBtn.getAttribute("data-label-dark") || "Switch to dark mode";
-    var toLight = themeBtn.getAttribute("data-label-light") || "Switch to light mode";
-    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
-    themeBtn.setAttribute("aria-label", dark ? toLight : toDark);
-    themeBtn.setAttribute("title", dark ? toLight : toDark);
-  }
-  themeLabels(root.getAttribute("data-theme") || "light");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      try { localStorage.setItem("ok:theme", next); } catch (e) {}
-      root.setAttribute("data-theme", next);
-      themeLabels(next);
+    [themeBtn, cordBtn].forEach(function (btn) {
+      if (!btn) return;
+      var toDark = btn.getAttribute("data-label-dark") || "Switch to dark mode";
+      var toLight = btn.getAttribute("data-label-light") || "Switch to light mode";
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.setAttribute("aria-label", dark ? toLight : toDark);
+      btn.setAttribute("title", dark ? toLight : toDark);
     });
   }
+  function toggleTheme() {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    try { localStorage.setItem("ok:theme", next); } catch (e) {}
+    root.setAttribute("data-theme", next);
+    syncTheme(next);
+  }
+  syncTheme(root.getAttribute("data-theme") || "light");
+  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
   try {
     if (!localStorage.getItem("ok:theme") && window.matchMedia) {
       var mq = window.matchMedia("(prefers-color-scheme: dark)");
-      var onSys = function (e) { var t = e.matches ? "dark" : "light"; root.setAttribute("data-theme", t); themeLabels(t); };
+      var onSys = function (e) { var t = e.matches ? "dark" : "light"; root.setAttribute("data-theme", t); syncTheme(t); };
       if (mq.addEventListener) { mq.addEventListener("change", onSys); } else if (mq.addListener) { mq.addListener(onSys); }
     }
   } catch (e) {}
