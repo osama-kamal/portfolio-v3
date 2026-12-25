@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصتي — أسامة كمال</title>
+<meta name="description" content="أسامة كمال: خرّيج علوم حاسب دفعة 2026 في القاهرة. كيف وصل إلى تطوير الويب، وما يبحث عنه الآن.">
+<meta name="theme-color" content="#eae6e1">
+<meta property="og:title" content="قصتي — أسامة كمال">
+<meta property="og:description" content="أسامة كمال: خرّيج علوم حاسب دفعة 2026 في القاهرة. كيف وصل إلى تطوير الويب، وما يبحث عنه الآن.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151413'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' fill='%23f6f3ef' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../rtl.css">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    if (localStorage.getItem('ok:lang') === 'en') { location.replace('../story.html'); }
+  } catch (e) {}
+  try {
+    var arrived = sessionStorage.getItem('ok:arrive');
+    if (arrived) {
+      document.documentElement.classList.add('arrive');
+      document.documentElement.setAttribute('data-arrive', arrived);
+      sessionStorage.removeItem('ok:arrive');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="nav">
+    <a class="nav__brand" href="../index.html">أسامة كمال</a>
+    <nav class="nav__links" id="navLinks" aria-label="القائمة">
+      <a href="../index.html">الرئيسية</a><a href="../client-work.html">أعمال العملاء</a><a href="../own-projects.html">مشاريعي</a><a href="../story.html" aria-current="page">قصتي</a><a href="../contact.html">تواصل</a>
+    </nav>
+    <div class="nav__right">
+      <a class="langswitch" href="../story.html" data-set="en" hreflang="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"></path></svg><span class="langswitch__text">English</span></a>
+      <span class="clock"><span class="clock__label">التوقيت المحلي</span> <b id="clock">--:--</b> <span class="dot">&middot;</span> <span id="clockDate"></span></span>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="فتح القائمة"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pagehead">
+      <p class="eyebrow">قصتي</p>
+      <h1 class="pagehead__title">خرّيج يفضّل أن يبني على أن يصف.</h1>
+      <p class="pagehead__lede">أنا أسامة كمال. أنهيت بكالوريوس علوم الحاسب في 2026، وقضيت معظم سنواته في بناء تطبيقات لسير عمل حقيقي لا في تمارين للدرجات.</p>
+    </section>
+    <section class="prose">
+      <div class="block">
+        <h2>الجزء الممتع هو الجزء الذي لا يصوّره أحد</h2>
+        <p>درست علوم الحاسب في <strong>جامعة المنوفية الوطنية</strong> وتخرّجت في 2026؛ والدرجة نفسها كان تخصّصها إنترنت الأشياء وتحليل البيانات الضخمة. وبين المقررات والمشاريع الجانبية استقرّ بي الأمر على الويب، لأنه أقصر طريق من فكرة إلى شيء يفتحه إنسان ويستخدمه.</p>
+        <p>منذ ذلك الحين كان معظم العمل برمجيات إدارة: نظام صيدلية، وتطبيق عيادة أسنان، ومنصّة تجارة إلكترونية متعددة المتاجر، ومنصّات تعليمية بالعربية. ومعظمه full-stack بالمعنى العادي: React أو Next.js للواجهة، وNode وExpress على الخادم، وPostgreSQL أو MongoDB لقاعدة البيانات.</p>
+        <p>أكثر ما أعود إليه هو الجزء الأوسط غير اللامع. العيادة لا يهمّها أن الحركة سلسة إذا كانت الفاتورة تُطبع خطأ، والصيدلية لا يهمّها نظام التصميم إذا انتهت صلاحية تشغيلة على الرف.</p>
+      </div>
+      <div class="block">
+        <h2>التعليم والتدريب</h2>
+        <div class="timeline">
+          <div class="tl"><span class="tl__year">2022</span><div><div class="tl__title">بكالوريوس علوم الحاسب، جامعة المنوفية الوطنية</div><div class="tl__sub">مسار إنترنت الأشياء وتحليلات البيانات الضخمة، 2022 إلى 2026.</div></div></div>
+          <div class="tl"><span class="tl__year">2024</span><div><div class="tl__title">تطوير الواجهات الأمامية، مبادرة روّاد مصر الرقمية (DEPI)</div></div></div>
+          <div class="tl"><span class="tl__year">2025</span><div><div class="tl__title">تطوير الويب الخلفي (Node.js)، مهارة تك</div></div></div>
+          <div class="tl"><span class="tl__year">2026</span><div><div class="tl__title">تطوير الويب باستخدام React، معهد تكنولوجيا المعلومات (ITI)</div></div></div>
+          <div class="tl"><span class="tl__year">الآن</span><div><div class="tl__title">أبني، وأبحث عن وظيفة junior</div><div class="tl__sub">أنظمة إدارة، ومنصّة تعليمية عربية أولًا، وعمل حر لأعمال صغيرة.</div></div></div>
+        </div>
+      </div>
+      <div class="block">
+        <h2>الحقائق، بلا صفات</h2>
+        <dl class="facts">
+          <div class="fact"><dt>المقر</dt><dd>القاهرة، مصر</dd></div>
+          <div class="fact"><dt>الدراسة</dt><dd>علوم الحاسب، جامعة المنوفية الوطنية، 2022 إلى 2026</dd></div>
+          <div class="fact"><dt>التخصص</dt><dd>تطوير ويب full-stack، بتركيز على <span style="white-space:nowrap">back-end</span></dd></div>
+          <div class="fact"><dt>يعمل بـ</dt><dd>React وNext.js وNode وExpress وPostgreSQL وMongoDB وTypeScript</dd></div>
+          <div class="fact"><dt>اللغات</dt><dd>العربية (اللغة الأم)، الإنجليزية (متوسّط متقدّم)</dd></div>
+          <div class="fact"><dt>متاح لـ</dt><dd>وظائف junior في full-stack وback-end، ومشاريع عمل حر</dd></div>
+        </dl>
+        <p style="margin-top:22px"><a class="link" href="../contact.html">تواصل معي <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <span class="footer__mark">أسامة كمال</span>
+    <div class="footer__links">
+      <a href="mailto:osamahamroush9@gmail.com">osamahamroush9@gmail.com</a>
+      <a href="https://www.linkedin.com/in/osama-hamroush" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="../Osama%20Kamal%20Full%20Stack%20Developer.pdf" download="Osama Kamal Full Stack Developer.pdf">السيرة الذاتية</a>
+      <a href="https://github.com/osama-kamal" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>

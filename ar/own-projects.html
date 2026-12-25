@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشاريعي — أسامة كمال</title>
+<meta name="description" content="Vendbase ونظام صيدلية ونظام عيادة أسنان: ثلاثة مشاريع بناها أسامة كمال لنفسه.">
+<meta name="theme-color" content="#eae6e1">
+<meta property="og:title" content="مشاريعي — أسامة كمال">
+<meta property="og:description" content="Vendbase ونظام صيدلية ونظام عيادة أسنان: ثلاثة مشاريع بناها أسامة كمال لنفسه.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151413'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' fill='%23f6f3ef' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../rtl.css">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    if (localStorage.getItem('ok:lang') === 'en') { location.replace('../own-projects.html'); }
+  } catch (e) {}
+  try {
+    var arrived = sessionStorage.getItem('ok:arrive');
+    if (arrived) {
+      document.documentElement.classList.add('arrive');
+      document.documentElement.setAttribute('data-arrive', arrived);
+      sessionStorage.removeItem('ok:arrive');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="nav">
+    <a class="nav__brand" href="../index.html">أسامة كمال</a>
+    <nav class="nav__links" id="navLinks" aria-label="القائمة">
+      <a href="../index.html">الرئيسية</a><a href="../client-work.html">أعمال العملاء</a><a href="../own-projects.html" aria-current="page">مشاريعي</a><a href="../story.html">قصتي</a><a href="../contact.html">تواصل</a>
+    </nav>
+    <div class="nav__right">
+      <a class="langswitch" href="../own-projects.html" data-set="en" hreflang="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"></path></svg><span class="langswitch__text">English</span></a>
+      <span class="clock"><span class="clock__label">التوقيت المحلي</span> <b id="clock">--:--</b> <span class="dot">&middot;</span> <span id="clockDate"></span></span>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="فتح القائمة"><span></span><span></span></button>
+    </div>
+  </header>
+  <a class="back" href="../index.html#doors" data-transition data-key="own">
+    <span aria-hidden="true">&larr;</span> العودة إلى الأبواب
+  </a>
+
+  <main id="main">
+    <section class="pagehead">
+      <p class="eyebrow">الباب 02 &middot; مشاريعي</p>
+      <h1 class="pagehead__title">مشاريعي</h1>
+      <p class="pagehead__lede">برمجيات بنيتها لنفسي: لأتعلّم تقنية من أولها إلى آخرها، ولأختبر فكرة كما تستحق. ثلاثة مشاريع، كل واحد منها وصل إلى حدّ يمكنك فتحه واستخدامه، وكل واحد صادق في وصف حالته.</p>
+      <div class="pagehead__meta"><span>ثلاثة مشاريع</span><span>React وNode</span><span>عربي وإنجليزي</span><span>عروض تجريبية مفتوحة</span></div>
+    </section>
+    <section class="cards cards--left">
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">SaaS &middot; تجارة إلكترونية <span class="chip">عرض تجريبي</span></p>
+            <h2 class="work-card__title">Vendbase</h2>
+            <p class="work-card__sub">تجارة إلكترونية متعددة المتاجر، مبنية كمنتج لا كمتجر واحد.</p>
+            <p class="work-card__body">كل بائع يحصل على واجهة متجر معزولة على نفس الكود: منتجاته وطلباته وإعداداته، معزولة على مستوى البيانات لا بإخفاء قائمة.</p><p class="work-card__body">الأسعار والإجماليات تُحسب على الخادم، فلا يمكن إعادة كتابة السلة من المتصفح. والاسترداد وخطط الاشتراك داخل لوحة البائع، والمتجر أدناه هو متجر تجريبي يمكنك تجربته.</p>
+            <p class="work-card__body" style="margin-top:10px;font-size:14px">مبني بـ React وNode.js وExpress وMongoDB</p>
+            <ul class="tags"><li class="tag">متاجر معزولة</li><li class="tag">تسعير على الخادم</li><li class="tag">استرداد</li><li class="tag">خطط اشتراك</li><li class="tag">لوحة بائع</li></ul>
+            <p class="note"><strong>ملاحظة</strong> يعمل على نشر تجريبي عام. لم يُطلق كعمل تجاري.</p>
+            <div class="work-card__links"><a class="link" href="https://vendbase-demo.vercel.app/s/demo-store" target="_blank" rel="noopener noreferrer">افتح العرض التجريبي <span aria-hidden="true">&rarr;</span></a></div>
+          </div>
+          <figure class="work-card__media"><img src="../shot-vendbase.jpg" alt="واجهة متجر Vendbase بشبكة منتجات وسلة" loading="lazy"></figure>
+        </article>
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">HealthTech &middot; ERP <span class="chip">عرض تجريبي يعمل</span></p>
+            <h2 class="work-card__title">نظام الصيدلية</h2>
+            <p class="work-card__sub">صيدلية تدير نفسها من شاشة واحدة، بلغتين.</p>
+            <p class="work-card__body">نقطة بيع، ومخزون يتابع التشغيلات وتواريخ الانتهاء، وسجلات الموردين وحسابات العملاء. والتقارير تغطّي المبيعات والمخزون وما يقارب انتهاء صلاحيته.</p><p class="work-card__body">الواجهة كلها تعمل بالعربية والإنجليزية، بما فيها الفواتير والتقارير المطبوعة، فلا شيء يُعاد تعلّمه عند تغيير اللغة على الكاشير.</p>
+            
+            <ul class="tags"><li class="tag">نقطة بيع</li><li class="tag">تشغيلات وانتهاء صلاحية</li><li class="tag">موردون</li><li class="tag">حسابات عملاء</li><li class="tag">تقارير</li><li class="tag">عربي وإنجليزي</li></ul>
+            <p class="note"><strong>ملاحظة</strong> يعمل على بيانات تجريبية. غير مرتبط بصيدلية فعلية.</p>
+            <div class="work-card__links"><a class="link" href="https://pharmacy-management-system-xi-ochre.vercel.app" target="_blank" rel="noopener noreferrer">افتح العرض التجريبي <span aria-hidden="true">&rarr;</span></a></div>
+          </div>
+          <figure class="work-card__media"><img src="../shot-pharmacy.jpg" alt="لوحة نظام صيدلية تعرض المبيعات وأرقام المخزون" loading="lazy"></figure>
+        </article>
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">Healthcare &middot; عيادة <span class="chip">عرض تجريبي</span></p>
+            <h2 class="work-card__title">عيادة الأسنان</h2>
+            <p class="work-card__sub">ملفات المرضى والمواعيد وخطط العلاج لعيادة أسنان.</p>
+            <p class="work-card__body">سجلات مرضى بتاريخ العلاج، وحجز مواعيد، وخطط علاج مبنية على مخطط الأسنان، وفواتير ومدفوعات، ومخزون للمواد. والتقارير فوق البيانات نفسها.</p><p class="work-card__body">يعمل على جهاز الاستقبال وجهاز الطبيب، ويطبع المستندات التي تسلّمها العيادة للمريض، ويضم النسخ الاحتياطي والاستعادة بدل ترك ذلك لمجلد من النسخ.</p>
+            
+            <ul class="tags"><li class="tag">ملفات المرضى</li><li class="tag">مواعيد</li><li class="tag">مخطط الأسنان</li><li class="tag">فواتير</li><li class="tag">مخزون المواد</li><li class="tag">طباعة وPDF</li><li class="tag">نسخ احتياطي واستعادة</li></ul>
+            <p class="note"><strong>ملاحظة</strong> مُختبَر ببيانات تجريبية على Windows، بما في ذلك الطباعة والنسخ الاحتياطي. لم يُثبَّت في عيادة فعلية بعد.</p>
+            <div class="work-card__links"><a class="link" href="https://dental-clinic-demo-ten.vercel.app/" target="_blank" rel="noopener noreferrer">افتح العرض التجريبي <span aria-hidden="true">&rarr;</span></a></div>
+          </div>
+          <figure class="work-card__media"><img src="../shot-dental.jpg" alt="لوحة عيادة أسنان بالعربية تعرض المواعيد وعدد المرضى" loading="lazy"></figure>
+        </article>
+    </section>
+  </main>
+  <footer class="footer">
+    <span class="footer__mark">أسامة كمال</span>
+    <div class="footer__links">
+      <a href="mailto:osamahamroush9@gmail.com">osamahamroush9@gmail.com</a>
+      <a href="https://www.linkedin.com/in/osama-hamroush" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="../Osama%20Kamal%20Full%20Stack%20Developer.pdf" download="Osama Kamal Full Stack Developer.pdf">السيرة الذاتية</a>
+      <a href="https://github.com/osama-kamal" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>

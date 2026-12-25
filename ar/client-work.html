@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أعمال العملاء — أسامة كمال</title>
+<meta name="description" content="Fahem وAcademy LMS: المنصّات التي بناها أسامة كمال لغيره.">
+<meta name="theme-color" content="#eae6e1">
+<meta property="og:title" content="أعمال العملاء — أسامة كمال">
+<meta property="og:description" content="Fahem وAcademy LMS: المنصّات التي بناها أسامة كمال لغيره.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151413'/%3E%3Ctext x='16' y='21' font-family='Helvetica,Arial' font-size='13' font-weight='700' fill='%23f6f3ef' text-anchor='middle'%3EOK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../rtl.css">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    if (localStorage.getItem('ok:lang') === 'en') { location.replace('../client-work.html'); }
+  } catch (e) {}
+  try {
+    var arrived = sessionStorage.getItem('ok:arrive');
+    if (arrived) {
+      document.documentElement.classList.add('arrive');
+      document.documentElement.setAttribute('data-arrive', arrived);
+      sessionStorage.removeItem('ok:arrive');
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="sheet">
+  <header class="nav">
+    <a class="nav__brand" href="../index.html">أسامة كمال</a>
+    <nav class="nav__links" id="navLinks" aria-label="القائمة">
+      <a href="../index.html">الرئيسية</a><a href="../client-work.html" aria-current="page">أعمال العملاء</a><a href="../own-projects.html">مشاريعي</a><a href="../story.html">قصتي</a><a href="../contact.html">تواصل</a>
+    </nav>
+    <div class="nav__right">
+      <a class="langswitch" href="../client-work.html" data-set="en" hreflang="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"></path></svg><span class="langswitch__text">English</span></a>
+      <span class="clock"><span class="clock__label">التوقيت المحلي</span> <b id="clock">--:--</b> <span class="dot">&middot;</span> <span id="clockDate"></span></span>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="فتح القائمة"><span></span><span></span></button>
+    </div>
+  </header>
+  <a class="back" href="../index.html#doors" data-transition data-key="client">
+    <span aria-hidden="true">&larr;</span> العودة إلى الأبواب
+  </a>
+
+  <main id="main">
+    <section class="pagehead">
+      <p class="eyebrow">الباب 01 &middot; أعمال العملاء</p>
+      <h1 class="pagehead__title">أعمال العملاء</h1>
+      <p class="pagehead__lede">منصّات بنيتها لغيري: نظام تعلّم لأكاديمية، والمنصّة التي أعمل عليها الآن. كلتاهما عربية أولًا، وكلتاهما مبنيّة على طريقة سير العمل الفعلية لا مترجمة عن قالب إنجليزي.</p>
+      <div class="pagehead__meta"><span>مشروعان</span><span>عربية أولًا</span><span>Next.js وNestJS</span><span>منصّات للعملاء</span></div>
+    </section>
+    <section class="cards cards--left">
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">EdTech &middot; LMS <span class="chip">عملاء</span></p>
+            <h2 class="work-card__title">Academy LMS</h2>
+            <p class="work-card__sub">منصّة تعلّم عربية أولًا لأكاديمية تعليمية.</p>
+            <p class="work-card__body">دورات ومحاضرات، وامتحانات، واشتراكات طلاب ومدفوعات، ولوحة التحكم التي تدير المنصّة بالكامل. بُنيت لدروس أكاديمية واحدة بالعربية، لا كقالب مترجم.</p><p class="work-card__body">الأدوار مفصولة على مستوى الصلاحيات، فيرى المدير والمعلّم والطالب ثلاثة أنظمة مختلفة، ومحفظة تغطّي الاشتراكات والتجديدات.</p>
+            
+            <ul class="tags"><li class="tag">دورات ومحاضرات</li><li class="tag">امتحانات</li><li class="tag">اشتراكات</li><li class="tag">محفظة ومدفوعات</li><li class="tag">صلاحيات الأدوار</li><li class="tag">لوحة تحكم</li></ul>
+            <p class="note"><strong>ملاحظة</strong> بُنيت لأكاديمية واحدة، وليست منتجًا يُباع للعامة.</p>
+            <div class="work-card__links"><a class="link" href="https://platform-virid-beta.vercel.app" target="_blank" rel="noopener noreferrer">افتح المنصّة <span aria-hidden="true">&rarr;</span></a></div>
+          </div>
+          <figure class="work-card__media"><img src="../shot-lms.jpg" alt="الصفحة الرئيسية لمنصّة Academy LMS بالعربية" loading="lazy"></figure>
+        </article>
+        <article class="work-card">
+          <div class="work-card__text">
+            <p class="work-card__eyebrow">EdTech &middot; منصّة <span class="chip">قيد العمل</span></p>
+            <h2 class="work-card__title">Fahem</h2>
+            <p class="work-card__sub">منصّة تعلّم عربية أولًا لكل صفوف الدراسة، من الصف الخامس الابتدائي إلى الثالث الثانوي.</p>
+            <p class="work-card__body">منصّة واحدة تخدم الطلاب من الصف الخامس الابتدائي حتى الثالث الثانوي، وتغطّي أربعة مسارات تعليمية: الوطني، واللغات، والدولي، والبكالوريا. جمع المسارات الأربعة في نظام واحد هو أهم ما أبقى المنصّة قيد التطوير منذ يوليو.</p><p class="work-card__body">مستودع واحد بـ TypeScript: واجهة برمجية NestJS على PostgreSQL مع Prisma، وواجهة أمامية Next.js وReact بـ Tailwind CSS v4، وRedis وBullMQ للمهام الخلفية، وDocker للمنظومة كاملة.</p><p class="work-card__body">طبقة الذكاء الاصطناعي مخطّطة كمرحلة ثانية: توليد أسئلة، وملخّصات للدروس، ومساعد أسئلة وأجوبة للطلاب. ولم تُبنَ بعد.</p>
+            
+            <ul class="tags"><li class="tag">Next.js</li><li class="tag">NestJS</li><li class="tag">PostgreSQL</li><li class="tag">Prisma</li><li class="tag">TypeScript</li><li class="tag">Tailwind</li><li class="tag">Redis</li><li class="tag">Docker</li></ul>
+            <p class="note"><strong>قيد البناء.</strong> هذا هو المشروع الذي أبنيه الآن، لا منتجًا مكتملًا، لذلك لا يوجد عرض تجريبي لفتحه بعد.</p>
+            
+          </div>
+          <figure class="work-card__media"><img src="../shot-fahem.jpg" alt="الصفحة الرئيسية لمنصّة Fahem بخط عربي" loading="lazy"></figure>
+        </article>
+    </section>
+  </main>
+  <footer class="footer">
+    <span class="footer__mark">أسامة كمال</span>
+    <div class="footer__links">
+      <a href="mailto:osamahamroush9@gmail.com">osamahamroush9@gmail.com</a>
+      <a href="https://www.linkedin.com/in/osama-hamroush" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="../Osama%20Kamal%20Full%20Stack%20Developer.pdf" download="Osama Kamal Full Stack Developer.pdf">السيرة الذاتية</a>
+      <a href="https://github.com/osama-kamal" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>
