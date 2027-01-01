@@ -423,3 +423,9 @@ body.is-walking .sheet{transition:none;animation:none}
   .cord__rope{bottom:24px}
   .cord__knob{width:15px;height:24px}
 }
+
+/* project screenshot strip under each work card */
+.work-card__shots{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;padding-top:6px;scrollbar-width:thin}
+.work-card__shots img{display:block;flex:0 0 auto;height:190px;width:auto;border-radius:var(--r-md);background:var(--media-bg);box-shadow:0 22px 36px -32px rgba(0,0,0,.55), 0 0 0 1px rgba(21,20,19,.06)}
+html[data-theme="dark"] .work-card__shots img{box-shadow:0 22px 36px -32px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.07)}
+@media (max-width:720px){.work-card__shots{gap:8px}.work-card__shots img{height:140px}}
